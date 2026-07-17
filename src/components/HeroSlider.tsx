@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 
 export default function HeroSlider() {
   const heroSlides = [
@@ -43,6 +43,16 @@ export default function HeroSlider() {
 
   const [activeIndex, setActiveIndex] = useState(0)
   const [isMobile, setIsMobile] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
+      videoRef.current.muted = true;
+      videoRef.current.playsInline = true;
+      videoRef.current.play().catch((e) => console.log("Video play error:", e));
+    }
+  }, [isMobile])
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -69,6 +79,7 @@ export default function HeroSlider() {
     <div className="dg-hero hero-bg-slider">
       <div className="hero-bg-slide" style={{ backgroundColor: '#000' }}>
         <video
+          ref={videoRef}
           key={isMobile ? "mobile" : "desktop"}
           autoPlay
           loop
